@@ -97,7 +97,7 @@ If `_meta.yaml` is absent, the builder uses an empty metadata dict. A full build
 ```
 
 - H1 starting with a digit is a numbered section. The builder renders numbered H1s in capitals (`# 3 Проектирование приложения` → `3 ПРОЕКТИРОВАНИЕ ПРИЛОЖЕНИЯ`); write them in normal case.
-- An unnumbered H1 from the structural set (`ВВЕДЕНИЕ`, `ЗАКЛЮЧЕНИЕ`, `СПИСОК ИСПОЛЬЗОВАННОЙ ЛИТЕРАТУРЫ`, `СОДЕРЖАНИЕ`, `ОГЛАВЛЕНИЕ`, `АННОТАЦИЯ`, `РЕФЕРАТ`, `ПРИЛОЖЕНИЕ …`) or any other all-caps H1 without a number is centered and unnumbered.
+- An unnumbered H1 from the structural set (`ВВЕДЕНИЕ`, `ЗАКЛЮЧЕНИЕ`, `СПИСОК ИСПОЛЬЗОВАННОЙ ЛИТЕРАТУРЫ`, `СОДЕРЖАНИЕ`, `ОГЛАВЛЕНИЕ`, `АННОТАЦИЯ`, `РЕФЕРАТ`, `ПРИЛОЖЕНИЕ …`) or any other all-caps H1 without a number is centered and unnumbered. Structural titles are uppercased by the builder (`# Введение` renders as `ВВЕДЕНИЕ`).
 - Any other H1 is a build error asking for a number or a structural title.
 - H2/H3 should start with a hierarchical number. Missing numbers trigger a warning; H1 sequence gaps/duplicates are errors.
 - A label can be attached for `{{sec:...}}`: `# 3 Проектирование {#sec:design}`. Without a label, the slug of the title is used.

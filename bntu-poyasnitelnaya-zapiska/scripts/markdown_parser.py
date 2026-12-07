@@ -59,6 +59,9 @@ def classify_heading(level: int, raw: str, line: int) -> Heading:
             return Heading(level, text.upper(), m.group(1), "numbered", label)
     upper = text.upper().replace("Ё", "Е")
     if upper in STRUCTURAL or text.isupper():
+        if level == 1 and upper in STRUCTURAL:
+            # Structural H1 titles are capitals too, even if typed in title case.
+            text = text.upper()
         return Heading(level, text, "", "structural", label)
     m = NUMBER_RE.match(text) or NUMBER_DOT_RE.match(text) or APPENDIX_NUMBER_RE.match(text)
     if m:
