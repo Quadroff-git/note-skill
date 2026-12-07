@@ -22,15 +22,18 @@ Run this before handing the DOCX to the user. It is intentionally short; the det
 ## Headings
 
 - [ ] H1 numbered `1`, `2`, …; no gaps or duplicates.
+- [ ] Numbered H1 text is uppercase; H2/H3 are sentence case with a hierarchical number.
 - [ ] H2 `1.1`, `1.2`, …; H3 `1.1.1`, ….
 - [ ] Structural headings (`ВВЕДЕНИЕ`, `ЗАКЛЮЧЕНИЕ`, `СПИСОК…`, `ПРИЛОЖЕНИЕ…`) are centered and unnumbered.
+- [ ] One free line before every H2/H3 (and between H1 and H2); none before a page-breaking H1 and none between a heading and its first paragraph.
 - [ ] Every H1 starts a new page.
 - [ ] No heading at the bottom of a page without following text.
 
 ## Figures and listings
 
 - [ ] Every figure has an image file and a caption below it.
-- [ ] Every listing has a caption below it and uses `Рисунок N.M — …`.
+- [ ] One free line between text and image, image and caption, caption and following text.
+- [ ] Every listing has a caption below it and uses `Рисунок N.M — …`; listing free lines follow the figure rule.
 - [ ] Caption numbers are sequential within the section, including listings.
 - [ ] Every figure/listing is referenced in the text before it appears.
 - [ ] Image width fits the text area; aspect ratio is preserved.
@@ -40,6 +43,7 @@ Run this before handing the DOCX to the user. It is intentionally short; the det
 ## Tables
 
 - [ ] Every table has a caption above it.
+- [ ] One free line between text and caption, caption and table, table and following text.
 - [ ] Header row is bold, gray, and repeated on page breaks.
 - [ ] No row is split across pages.
 - [ ] Table width fits the text area; no cell overflows.

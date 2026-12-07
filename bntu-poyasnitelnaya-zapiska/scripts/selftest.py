@@ -129,7 +129,7 @@ def main() -> int:
         preview = tmp / "design.docx"
         run(build, example_project, "--only", "design", "-o", preview, "--preview")
         text = docx_text(preview)
-        if "3 Проектирование приложения" not in text or "ВВЕДЕНИЕ" in text:
+        if "3 ПРОЕКТИРОВАНИЕ ПРИЛОЖЕНИЯ" not in text or "ВВЕДЕНИЕ" in text:
             raise AssertionError("chapter preview did not isolate the design chapter")
         if "TOC" in text:
             raise AssertionError("chapter preview unexpectedly contains a TOC")

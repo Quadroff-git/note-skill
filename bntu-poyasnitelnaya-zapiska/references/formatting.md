@@ -36,38 +36,60 @@ Style: `BodyText`, based on `Normal`.
 
 `Normal` carries the same values so unstyled body-like content remains consistent. The builder never sets direct paragraph or run formatting.
 
+## Free lines
+
+The методичка requires one free line between text and a following heading, between
+section and subsection headings, and around figures, tables, and listings. The
+builder inserts it as a real empty paragraph, not as paragraph spacing:
+
+| Style | Use |
+|---|---|
+| `BlankLine` | separator between a block and the next heading/figure/table/listing, and after a figure/table/listing group |
+| `BlankLineKeep` | inside a group, where the blank must stay with the element below (`keepNext`): image→caption, table caption→table, `Файл …`→code, code→caption |
+
+Both are based on `Normal`: no indent, left-aligned, 0 before/after, line 276 (one
+body line). A page-breaking H1 never gets a blank line before it, the body never
+starts or ends with one, and consecutive groups get exactly one blank, not two.
+Content styles carry no space before/after; paragraph spacing is not used as a
+substitute.
+
 ## Headings
 
 All headings: Times New Roman 14 pt bold, keep-with-next. H1 has page-break-before.
 
 | Style | Use | Indent | Alignment | Space before | Outline level |
 |---|---|---|---|---|---|
-| `Heading1` | numbered H1 (`1 Обзор…`) | left 680 = 1.2 cm, first-line 0 | left | 320 | 0 |
-| `Heading1Structural` | `ВВЕДЕНИЕ`, `ЗАКЛЮЧЕНИЕ`, `СПИСОК…`, `ПРИЛОЖЕНИЕ…` | 0 | center | inherited 320 | 0 |
-| `Heading2` | `1.1 …` | left 0, first-line 680 = 1.2 cm | left | 320 | 1 |
-| `Heading3` | `1.1.1 …` | left 0, first-line 680 = 1.2 cm | left | 320 | 2 |
+| `Heading1` | numbered H1 (`1 ОБЗОР…`) | left 680 = 1.2 cm, first-line 0 | left | 0 | 0 |
+| `Heading1Structural` | `ВВЕДЕНИЕ`, `ЗАКЛЮЧЕНИЕ`, `СПИСОК…`, `ПРИЛОЖЕНИЕ…` | 0 | center | inherited 0 | 0 |
+| `Heading2` | `1.1 …` | left 0, first-line 680 = 1.2 cm | left | 0 | 1 |
+| `Heading3` | `1.1.1 …` | left 0, first-line 680 = 1.2 cm | left | 0 | 2 |
 
-The 320-twip space before is the “one free line” required by the методичка. It is paragraph spacing, not an empty paragraph. H1 starts a new page; `NoteOrgFirst` and `TOCHeading` also start a new page.
-
-Numbered headings are sentence case, with a space after the number (`1 Обзор`, `1.1 Описание`). The author writes the number; the builder does not renumber. Structural headings are centered and unnumbered.
+Numbered H1 headings are uppercase, with a space after the number (`1 ОБЗОР`,
+`2 ТРЕБОВАНИЯ К ПО…`). The builder uppercases the text, so the Markdown may use
+normal sentence case. H2/H3 stay in sentence case (`1.1 Описание`). The author
+writes the number; the builder does not renumber. Structural headings are centered
+and unnumbered. Each H1 starts a new page; `NoteOrgFirst` and `TOCHeading` also
+start a new page.
 
 ## Figures and captions
 
-- Figure paragraph: style `Figure`, centered, no indent, keep-with-next, space before 320, after 120.
+- Figure paragraph: style `Figure`, centered, no indent, keep-with-next, zero before/after.
 - Images are inline and centered; scaled to at most 16 cm wide and 20 cm high, aspect ratio preserved.
-- Caption: style `Caption`, Times New Roman 14 pt, centered, no indent, space before 120, after 320.
+- Caption: style `Caption`, Times New Roman 14 pt, centered, no indent, zero before/after.
+- Free lines: `BlankLine` before the image, `BlankLineKeep` between the image and its caption, `BlankLine` after the caption.
 - Format: `Рисунок N.M — Caption` (em dash, space on both sides, no period).
 - Numbering: within the current H1. Appendix figures use `Рисунок А.1`.
 - Captions go below the image.
 - Every figure must be referenced in the text before it appears: `… приведена на рисунке {{fig:label}}.`
 
-Code listings use the same figure counter and the same `Caption` style (the chosen v1 convention). A listing is captioned `Рисунок N.M — …` and the caption goes below the code block.
+Code listings use the same figure counter and the same `Caption` style (the chosen v1 convention). A listing is captioned `Рисунок N.M — …` and the caption goes below the code block. A listing gets the same free lines as a figure: `BlankLine` before the first code line, `BlankLineKeep` between the code and its caption, `BlankLine` after the caption.
 
 ## Tables
 
-- Caption: style `TableCaption`, 14 pt, left, no indent, keep-with-next, space before 320, after 120.
+- Caption: style `TableCaption`, 14 pt, left, no indent, keep-with-next, zero before/after.
 - Format: `Таблица N.M — Caption` (em dash, no period).
 - Caption above the table.
+- Free lines: `BlankLine` between the text and the caption, `BlankLineKeep` between the caption and the table, `BlankLine` after the table.
 - Table style: `BNTUTable`; full single grid, 0.5 pt black borders, cell margins 55/108 twips.
 - Header row: `TableHeader` style, bold, centered, light-gray fill `D9D9D9`, repeated on the next page.
 - Body cells: `TableText`, 14 pt, left, single spacing.
@@ -86,9 +108,8 @@ Code listings use the same figure counter and the same `Caption` style (the chos
 
 ## Code
 
-- Style `CodeBlock`: Courier New 10 pt, left, no indent, single spacing, zero before/after.
-- The first line of a body listing uses `CodeBlockFirst` (space before 240); subsequent lines use `CodeBlock`.
-- Appendix file code uses `CodeLabel` (14 pt, “Файл …”) and `CodeBlock` for every line.
+- Style `CodeBlock`: Courier New 10 pt, left, no indent, single spacing, zero before/after; every code line uses it.
+- Appendix file code uses `CodeLabel` (14 pt, “Файл …”) followed by a `BlankLineKeep` and then the `CodeBlock` lines.
 - Tabs are expanded to four spaces; spaces are preserved; lines are separate paragraphs.
 - No syntax highlighting, line numbers, shading, or frames.
 - Lines longer than 100 characters produce a warning; the builder does not shrink or wrap them silently.
@@ -172,7 +193,8 @@ Style `Bibliography`, numbering definition 3.
 | Body | TNR 14, 1.15, indent 1.2 cm, justified | examples |
 | Margins | 35/15/25 mm | examples |
 | Heading sizes | 14 pt for H1/H2/H3 | examples |
-| Heading case/numbering | sentence case, `1 Обзор`, `1.1 Описание` | examples |
+| Heading case/numbering | uppercase H1 `1 ОБЗОР`; H2/H3 sentence case `1.1 Описание` | методичка + examples |
+| Free lines | empty `BlankLine`/`BlankLineKeep` paragraphs, one per gap | user request + методичка |
 | Structure | free-form headings, no fixed skeleton | Q&A |
 | Title pages | two pages, guideline/РПВС defaults | Q&A |
 | Assignment sheet | excluded | Q&A |
@@ -196,7 +218,7 @@ These are intentional for v1 and must be surfaced if the user asks for strict co
 - Body line spacing is 1.15 instead of 1.25.
 - First-line indent is 1.2 cm instead of the методичка's ambiguous “1.5”.
 - H2 is 14 pt instead of 13 pt.
-- Numbered H1 is sentence case with a space, not uppercase with a dot.
+- Numbered H1 has a space after the number (`1 ОБЗОР`), not the методичка's dot (`1.ОБЗОР`).
 - No `[x]` citations.
 - Appendices are lettered and have no ГОСТ frames.
 - Listings share the figure counter (`Рисунок`, not `Листинг`).

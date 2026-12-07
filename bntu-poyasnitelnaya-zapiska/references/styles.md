@@ -16,8 +16,9 @@ The document is built from `assets/template.docx`. Every content element referen
 | Figure/listing caption | `Caption` | paragraph | TNR 14, centered, no indent |
 | Table caption | `TableCaption` | paragraph | TNR 14, left, no indent, keep-next |
 | Code block | `CodeBlock` | paragraph | Courier New 10, left, single |
-| First code line | `CodeBlockFirst` | paragraph | CodeBlock + space before 240 |
 | Code file label | `CodeLabel` | paragraph | TNR 14, left, keep-next |
+| Free line | `BlankLine` | paragraph | empty, based on Normal, line 276 |
+| Glued free line | `BlankLineKeep` | paragraph | `BlankLine` + keep-next |
 | List item | `ListParagraph` | paragraph | numbering 1 (bullet) or 2 (ordered) |
 | Bibliography entry | `Bibliography` | paragraph | TNR 14, first-line 737, numbering 3 |
 | Table body cell | `TableText` | paragraph | TNR 14, left, single |
@@ -48,6 +49,15 @@ The document is built from `assets/template.docx`. Every content element referen
 | Draft marker | `DraftNote` | character | yellow highlight, dark red |
 
 Numbering definitions live in `word/numbering.xml`: 1 = bullet `-`, 2 = ordered `1)`, 3 = bibliography `1.`.
+
+## Free lines
+
+The методичка's “one free line” is a real empty paragraph, never paragraph spacing:
+
+- `BlankLine` separates a block from the next heading/figure/table/listing and follows a figure/table/listing group. It has no `keepNext`, so it cannot be dragged to the top of a new page.
+- `BlankLineKeep` is the same paragraph with `keepNext`. It is used only inside a group, where the blank must stay with the element below: image→caption, table caption→table, `Файл …`→code, code→listing caption.
+
+Both are based on `Normal` with first-line 0, left alignment, 0 before/after, and line 276. The builder inserts them; authors do not type empty paragraphs. Numbered H1 text is uppercased by the parser before it reaches the document or the TOC.
 
 ## What is allowed to be direct
 
@@ -120,10 +130,13 @@ To change the header fill or borders, edit the `BNTUTable` style in `word/styles
 `validate.py` warns when the resolved style values differ from `references/formatting.md`:
 
 - `Normal` / `BodyText`: TNR, 14 pt, justified, first-line 680, line 276.
-- `Heading1/2/3`: TNR, 14 pt, bold.
-- `Caption`: centered, no first-line indent.
+- `Heading1/2/3`: TNR, 14 pt, bold, 0 before/after; numbered H1 text uppercase.
+- `Caption`: centered, no first-line indent, 0 before/after.
+- `TableCaption`, `Figure`, `CodeLabel`: 0 before/after.
+- `BlankLine` / `BlankLineKeep`: 0 before/after, no first-line indent; `BlankLineKeep` has `keepNext`.
 - `CodeBlock`: Courier New 10 pt.
 - `Header`: TNR 12 pt.
 - Margins: 35/15/25 mm; front-matter top 35.6 mm.
+- Body free-line contract: one empty `BlankLine`/`BlankLineKeep` at each required gap, no blank before a page-breaking H1.
 
 Warnings are informational so style changes are allowed. `--strict` turns them into failures.

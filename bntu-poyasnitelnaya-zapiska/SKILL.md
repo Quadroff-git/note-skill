@@ -104,8 +104,9 @@ Missing fields produce one consolidated error. `--preview` and `--allow-placehol
 
 ## Markdown essentials
 
-- `# 1 Обзор состояния вопроса` — numbered H1; `# ВВЕДЕНИЕ` — structural H1; `# ПРИЛОЖЕНИЕ А` — appendix.
+- `# 1 Обзор состояния вопроса` — numbered H1 (rendered `1 ОБЗОР СОСТОЯНИЯ ВОПРОСА`); `# ВВЕДЕНИЕ` — structural H1; `# ПРИЛОЖЕНИЕ А` — appendix.
 - `## 1.1 ...`, `### 1.1.1 ...`.
+- Blank lines in the source only separate blocks. The builder inserts the методичка's one free line around figures, tables, and listings, and before H2/H3 headings; authors do not add empty paragraphs.
 - `![Caption](images/fig.png){#fig:arch width=85%}` — figure; the builder adds `Рисунок 3.1 — Caption`.
 - `{{fig:arch}}`, `{{tbl:params}}`, `{{lst:scan}}`, `{{sec:design}}` — cross-references resolved to numbers. Unresolved references are errors in final builds.
 - Fenced code with `caption="..." #lst:scan` — listing; it shares the figure counter and is captioned `Рисунок N.M — ...`.
@@ -132,7 +133,8 @@ All formatting lives in `assets/template.docx`:
 | Body | `BodyText` |
 | H1 / structural H1 / H2 / H3 | `Heading1` / `Heading1Structural` / `Heading2` / `Heading3` |
 | Figure / caption / table caption | `Figure` / `Caption` / `TableCaption` |
-| Code / first code line / file label | `CodeBlock` / `CodeBlockFirst` / `CodeLabel` |
+| Code / file label | `CodeBlock` / `CodeLabel` |
+| Free line / glued free line | `BlankLine` / `BlankLineKeep` |
 | Bullets / ordered / bibliography | `ListParagraph` + numbering 1/2/3 |
 | Table | `BNTUTable` + `TableText` / `TableHeader` |
 | Header / TOC | `Header` / `TOC1–3`, `TOCHeading` |
@@ -172,6 +174,8 @@ python scripts/validate.py build/note.docx --pdf build/note/note.pdf
 - no direct formatting (fonts, sizes, indents, spacing, borders, shading);
 - all named styles exist and the expected style values (mismatches are warnings so intentional style edits are allowed);
 - heading/caption/TOC presence and numbering patterns;
+- numbered H1 text is uppercase;
+- the free-line contract: one empty `BlankLine`/`BlankLineKeep` before every H2/H3 and around every figure, table, and listing, with none before a page-breaking H1;
 - unresolved placeholders and `TODO` markers;
 - page margins and header `PAGE` field;
 - TOC page numbers against the rendered PDF.
@@ -186,6 +190,8 @@ Before delivery, run `references/checklist.md` and check:
 - every figure has an image and a caption;
 - every table has a caption above it and a header row;
 - every listing has a caption below it;
+- one free line before each heading and around each figure/table/listing, none before a page-breaking H1;
+- numbered H1 headings are uppercase;
 - code lines fit the text width (warn over 100 chars);
 - TOC page numbers match the PDF;
 - header name and page number are correct;

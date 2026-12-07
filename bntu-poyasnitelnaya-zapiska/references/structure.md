@@ -7,6 +7,7 @@ The skill does not enforce a fixed section list. The author supplies headings; t
 - Start with `ВВЕДЕНИЕ`, end the main part with `ЗАКЛЮЧЕНИЕ`, then `СПИСОК ИСПОЛЬЗОВАННОЙ ЛИТЕРАТУРЫ`, then appendices.
 - H1 numbered sections use `1 `, `2 `, …; H2 use `1.1 `, `1.2 `; H3 use `1.1.1 `.
 - Structural headings (`ВВЕДЕНИЕ`, `ЗАКЛЮЧЕНИЕ`, `СПИСОК…`, `ПРИЛОЖЕНИЕ…`) are centered and unnumbered.
+- Numbered H1 text is rendered in capitals by the builder; write the Markdown in normal case (`# 1 Техническое задание` → `1 ТЕХНИЧЕСКОЕ ЗАДАНИЕ`).
 - Each H1 starts a new page.
 - A section should have a lead paragraph before any list, figure, or table.
 - Every figure/table/listing is referenced before it appears.
