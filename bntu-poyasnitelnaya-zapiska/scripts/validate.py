@@ -21,6 +21,10 @@ ALLOWED_TBLPR = {"tblStyle", "tblW", "tblLook"}
 ALLOWED_TCPR = {"tcW", "gridSpan", "vMerge"}
 ALLOWED_TRPR = {"tblHeader", "trHeight", "cantSplit"}
 
+HEADING_LEVELS = {"Heading1": 1, "Heading1Structural": 1, "Heading2": 2, "Heading3": 3}
+BLANK_STYLES = {"BlankLine", "BlankLineKeep"}
+FRONT_PREFIXES = ("Title", "Note", "TOC")
+
 
 def local(el) -> str:
     return etree.QName(el).localname
@@ -120,9 +124,9 @@ def check_styles(styles_root, errors, warnings):
             warnings.append(f"style {sid}: {kind}/{name}/{attr}={actual!r}, expected {value!r}")
 
     for sid in ("Normal", "BodyText", "Heading1", "Heading1Structural", "Heading2",
-                "Heading3", "Caption", "TableCaption", "CodeBlock", "CodeLabel",
-                "ListParagraph", "Bibliography", "TOC1", "TOC2", "TOC3",
-                "Header", "BNTUTable"):
+                "Heading3", "Caption", "TableCaption", "BlankLine", "BlankLineKeep",
+                "CodeBlock", "CodeLabel", "ListParagraph", "Bibliography", "TOC1",
+                "TOC2", "TOC3", "Header", "BNTUTable"):
         if sid not in styles:
             errors.append(f"missing style {sid}")
 
@@ -143,6 +147,15 @@ def check_styles(styles_root, errors, warnings):
     req("CodeBlock", "rPr", "rFonts", "ascii", "Courier New")
     req("CodeBlock", "rPr", "sz", "val", "20")
     req("Header", "rPr", "sz", "val", "24")
+
+    # Free lines are empty paragraphs, not paragraph space before/after.
+    for sid in ("Heading1", "Heading1Structural", "Heading2", "Heading3", "Figure",
+                "Caption", "TableCaption", "CodeLabel", "BlankLine", "BlankLineKeep"):
+        req(sid, "pPr", "spacing", "before", "0")
+        req(sid, "pPr", "spacing", "after", "0")
+    req("BlankLine", "pPr", "ind", "firstLine", "0")
+    if "BlankLineKeep" in styles and effective("BlankLineKeep", styles, "pPr").get("keepNext") is None:
+        warnings.append("style BlankLineKeep: missing pPr/keepNext")
 
 
 def check_document(doc, errors, warnings):
@@ -171,12 +184,116 @@ def check_document(doc, errors, warnings):
             table_caps += 1
             if not re.match(r"^Таблица (?:\d+(?:\.\d+)?|[А-ЯA-Z]\.\d+) — .+", text):
                 errors.append(f"bad table caption: {text!r}")
+        elif sid == "Heading1" and text != text.upper():
+            errors.append(f"numbered H1 is not uppercase: {text!r}")
     if 'instrText' in joined or any("TOC" in (t.text or "") for t in doc.iter(qn("w:instrText"))):
         pass
     else:
         if counts.get("Heading1", 0) or counts.get("Heading1Structural", 0):
             warnings.append("no TOC field found")
     return counts
+
+
+def classify_body_item(el):
+    local = etree.QName(el).localname
+    if local == "tbl":
+        return "table", "", ""
+    st = el.find(qn("w:pPr") + "/" + qn("w:pStyle"))
+    sid = st.get(qn("w:val")) if st is not None else ""
+    text = "".join(t.text or "" for t in el.iter(qn("w:t")))
+    if sid in BLANK_STYLES:
+        kind = "blank"
+    elif sid in HEADING_LEVELS:
+        kind = "heading"
+    elif sid == "Figure":
+        kind = "figure"
+    elif sid == "Caption":
+        kind = "caption"
+    elif sid == "TableCaption":
+        kind = "table_caption"
+    elif sid in ("CodeBlock", "CodeLabel"):
+        kind = "code"
+    elif sid.startswith(FRONT_PREFIXES):
+        kind = "front"
+    else:
+        kind = "text"
+    return kind, sid, text
+
+
+def check_free_lines(doc, errors):
+    """Check the методичка's one-free-line contract in the body section."""
+    body = doc.find(qn("w:body"))
+    if body is None:
+        return
+    items = [classify_body_item(el) for el in body
+             if etree.QName(el).localname in ("p", "tbl")]
+    start = 0
+    while start < len(items) and items[start][0] == "front":
+        start += 1
+    items = items[start:]
+    if not items:
+        return
+
+    def name(i):
+        kind, sid, text = items[i]
+        label = sid or kind
+        return f"{label} {text[:40]!r}" if text else label
+
+    def prev_kind(i):
+        return items[i - 1][0] if i > 0 else None
+
+    def next_kind(i):
+        return items[i + 1][0] if i + 1 < len(items) else None
+
+    def next_page_break_heading(i):
+        return (next_kind(i) == "heading"
+                and HEADING_LEVELS.get(items[i + 1][1]) == 1)
+
+    if items[0][0] == "blank":
+        errors.append("body starts with a blank line")
+
+    for i, (kind, sid, text) in enumerate(items):
+        if kind == "blank":
+            if text.strip():
+                errors.append(f"blank line {i} is not empty: {text[:40]!r}")
+            if prev_kind(i) == "blank":
+                errors.append(f"two consecutive blank lines before {name(i + 1) if i + 1 < len(items) else 'end of body'}")
+            if next_page_break_heading(i):
+                errors.append(f"blank line before page-breaking H1 {name(i + 1)}")
+            continue
+        if kind == "heading":
+            level = HEADING_LEVELS.get(sid, 1)
+            if level > 1 and i > 0 and prev_kind(i) != "blank":
+                errors.append(f"missing free line before heading {name(i)}")
+        elif kind == "figure":
+            if i > 0 and prev_kind(i) != "blank":
+                errors.append(f"missing free line before figure {i}")
+            if not (i + 2 < len(items) and items[i + 1][0] == "blank"
+                    and items[i + 2][0] == "caption"):
+                errors.append(f"figure {i} must be followed by a free line and its caption")
+        elif kind == "table_caption":
+            if i > 0 and prev_kind(i) != "blank":
+                errors.append(f"missing free line before table caption {i}")
+            if not (i + 2 < len(items) and items[i + 1][0] == "blank"
+                    and items[i + 2][0] == "table"):
+                errors.append(f"table caption {i} must be followed by a free line and the table")
+        elif kind == "table":
+            if not (next_kind(i) in (None, "blank") or next_page_break_heading(i)):
+                errors.append(f"missing free line after table {i}")
+        elif kind == "caption":
+            if not (next_kind(i) in (None, "blank") or next_page_break_heading(i)):
+                errors.append(f"missing free line after caption {i}")
+        elif kind == "code":
+            if prev_kind(i) != "code":
+                if i > 0 and prev_kind(i) != "blank":
+                    errors.append(f"missing free line before listing {i}")
+                if sid == "CodeLabel":
+                    if not (i + 2 < len(items) and items[i + 1][0] == "blank"
+                            and items[i + 2][0] == "code"):
+                        errors.append(f"Файл label {i} must be followed by a free line and the code")
+            if next_kind(i) != "code":
+                if not (next_kind(i) in (None, "blank") or next_page_break_heading(i)):
+                    errors.append(f"missing free line after listing {i}")
 
 
 def check_headers(parts, errors):
@@ -260,6 +377,7 @@ def main() -> int:
     check_sections(doc, errors, warnings)
     if not args.styles_only:
         check_document(doc, errors, warnings)
+        check_free_lines(doc, errors)
     if args.pdf and not args.styles_only:
         check_toc(doc, args.pdf, errors, warnings)
 

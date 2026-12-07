@@ -11,7 +11,7 @@ from pathlib import Path
 from lxml import etree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ooxml import NS, qn, read_package
+from ooxml import NS, qn, read_package, write_package
 from render import RenderError, render
 
 
@@ -51,6 +51,30 @@ def direct_size_count(path: Path) -> int:
     return len(doc.findall(".//" + qn("w:r") + "/" + qn("w:rPr") + "/" + qn("w:sz")))
 
 
+def blank_line_count(path: Path) -> int:
+    parts, _ = read_package(path)
+    doc = etree.fromstring(parts["word/document.xml"])
+    styles = [st.get(qn("w:val")) for st in doc.iter(qn("w:pStyle"))]
+    return sum(styles.count(s) for s in ("BlankLine", "BlankLineKeep"))
+
+
+def strip_blank_lines(src: Path, dst: Path) -> int:
+    parts, order = read_package(src)
+    doc = etree.fromstring(parts["word/document.xml"])
+    body = doc.find(qn("w:body"))
+    removed = 0
+    for p in list(body.findall(qn("w:p"))):
+        st = p.find(qn("w:pPr") + "/" + qn("w:pStyle"))
+        if st is not None and st.get(qn("w:val")) in ("BlankLine", "BlankLineKeep"):
+            body.remove(p)
+            removed += 1
+    parts["word/document.xml"] = etree.tostring(
+        doc, xml_declaration=True, encoding="UTF-8", standalone=True
+    )
+    write_package(dst, parts, order)
+    return removed
+
+
 def main() -> int:
     build = ROOT / "scripts/build.py"
     render_py = ROOT / "scripts/render.py"
@@ -75,6 +99,19 @@ def main() -> int:
         # no direct formatting
         if direct_size_count(out) != 0:
             raise AssertionError("example contains direct run sizes")
+
+        # free lines and uppercase numbered H1
+        if "1 ОБЗОР СОСТОЯНИЯ ВОПРОСА" not in docx_text(out):
+            raise AssertionError("numbered H1 heading is not uppercase")
+        if blank_line_count(out) == 0:
+            raise AssertionError("example has no BlankLine paragraphs")
+        print("ok: free lines inserted and numbered H1 uppercase")
+
+        broken = tmp / "no-blanks.docx"
+        if strip_blank_lines(out, broken) == 0:
+            raise AssertionError("no free lines to strip")
+        run(validate, broken, expect=1)
+        print("ok: validator rejects missing free lines")
 
         # style propagation: change BodyText to 15 pt, rebuild, verify style + no direct sizes
         template = tmp / "template.docx"
