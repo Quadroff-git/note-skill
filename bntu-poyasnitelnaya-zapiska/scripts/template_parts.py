@@ -168,7 +168,7 @@ def styles_xml() -> bytes:
     <w:name w:val="List Paragraph"/><w:basedOn w:val="Normal"/><w:qFormat/>
     <w:pPr>
       <w:spacing w:before="0" w:after="0" w:line="276" w:lineRule="auto"/>
-      <w:ind w:left="0" w:firstLine="0"/>
+      <w:ind w:left="0" w:firstLine="680"/>
       <w:contextualSpacing/>
     </w:pPr>
   </w:style>
@@ -470,18 +470,18 @@ def numbering_xml() -> bytes:
   <w:abstractNum w:abstractNumId="1">
     <w:multiLevelType w:val="singleLevel"/>
     <w:lvl w:ilvl="0">
-      <w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="-"/>
+      <w:start w:val="1"/><w:numFmt w:val="bullet"/><w:suff w:val="space"/><w:lvlText w:val="-"/>
       <w:lvlJc w:val="left"/>
-      <w:pPr><w:ind w:left="1069" w:hanging="360"/></w:pPr>
+      <w:pPr><w:ind w:left="0" w:firstLine="680"/></w:pPr>
       <w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr>
     </w:lvl>
   </w:abstractNum>
   <w:abstractNum w:abstractNumId="2">
     <w:multiLevelType w:val="singleLevel"/>
     <w:lvl w:ilvl="0">
-      <w:start w:val="1"/><w:numFmt w:val="decimal"/><w:lvlText w:val="%1)"/>
+      <w:start w:val="1"/><w:numFmt w:val="decimal"/><w:suff w:val="space"/><w:lvlText w:val="%1)"/>
       <w:lvlJc w:val="left"/>
-      <w:pPr><w:ind w:left="1069" w:hanging="360"/></w:pPr>
+      <w:pPr><w:ind w:left="0" w:firstLine="680"/></w:pPr>
       <w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr>
     </w:lvl>
   </w:abstractNum>

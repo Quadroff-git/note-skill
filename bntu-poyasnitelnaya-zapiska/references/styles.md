@@ -19,7 +19,7 @@ The document is built from `assets/template.docx`. Every content element referen
 | Code file label | `CodeLabel` | paragraph | TNR 14, left, keep-next |
 | Free line | `BlankLine` | paragraph | empty, based on Normal, line 276 |
 | Glued free line | `BlankLineKeep` | paragraph | `BlankLine` + keep-next |
-| List item | `ListParagraph` | paragraph | numbering 1 (bullet) or 2 (ordered) |
+| List item | `ListParagraph` | paragraph | numbering 1 (bullet) or 2 (ordered); first-line 680, left 0 |
 | Bibliography entry | `Bibliography` | paragraph | TNR 14, first-line 737, numbering 3 |
 | Table body cell | `TableText` | paragraph | TNR 14, left, single |
 | Table header cell | `TableHeader` | paragraph | TNR 14 bold, centered, keep-next |
@@ -134,6 +134,7 @@ To change the header fill or borders, edit the `BNTUTable` style in `word/styles
 - `Caption`: centered, no first-line indent, 0 before/after.
 - `TableCaption`, `Figure`, `CodeLabel`: 0 before/after.
 - `BlankLine` / `BlankLineKeep`: 0 before/after, no first-line indent; `BlankLineKeep` has `keepNext`.
+- `ListParagraph`: first-line 680, left 0; list definitions 1/2: level 0 `left=0`, `firstLine=680`, `suff=space`.
 - `CodeBlock`: Courier New 10 pt.
 - `Header`: TNR 12 pt.
 - Margins: 30/15/20 mm; header/footer distance 720 twips in both sections.

@@ -148,6 +148,8 @@ def check_styles(styles_root, errors, warnings):
     req("CodeBlock", "rPr", "rFonts", "ascii", "Courier New")
     req("CodeBlock", "rPr", "sz", "val", "20")
     req("Header", "rPr", "sz", "val", "24")
+    req("ListParagraph", "pPr", "ind", "firstLine", "680")
+    req("ListParagraph", "pPr", "ind", "left", "0")
 
     # Free lines are empty paragraphs, not paragraph space before/after.
     for sid in ("Heading1", "Heading1Structural", "Heading2", "Heading3", "Figure",
@@ -157,6 +159,35 @@ def check_styles(styles_root, errors, warnings):
     req("BlankLine", "pPr", "ind", "firstLine", "0")
     if "BlankLineKeep" in styles and effective("BlankLineKeep", styles, "pPr").get("keepNext") is None:
         warnings.append("style BlankLineKeep: missing pPr/keepNext")
+
+
+def check_numbering(parts, errors, warnings):
+    """List definitions 1/2 put the marker on the paragraph indent, wrap at 0."""
+    data = parts.get("word/numbering.xml")
+    if not data:
+        errors.append("missing word/numbering.xml")
+        return
+    root = etree.fromstring(data)
+    abstracts = {a.get(qn("w:abstractNumId")): a
+                 for a in root.findall(qn("w:abstractNum"))}
+    nums = {}
+    for n in root.findall(qn("w:num")):
+        aid = n.find(qn("w:abstractNumId"))
+        if aid is not None:
+            nums[n.get(qn("w:numId"))] = aid.get(qn("w:val"))
+    for num_id in ("1", "2"):
+        abstract = abstracts.get(nums.get(num_id, ""))
+        lvl = abstract.find(qn("w:lvl")) if abstract is not None else None
+        if lvl is None:
+            warnings.append(f"numbering numId {num_id}: level 0 not found")
+            continue
+        ind = lvl.find(qn("w:pPr") + "/" + qn("w:ind"))
+        suff = lvl.find(qn("w:suff"))
+        if (ind is None or ind.get(qn("w:left")) != "0"
+                or ind.get(qn("w:firstLine")) != "680"):
+            warnings.append(f"numbering numId {num_id}: level 0 ind is not left=0/firstLine=680")
+        if suff is None or suff.get(qn("w:val")) != "space":
+            warnings.append(f"numbering numId {num_id}: level 0 suffix is not space")
 
 
 def check_document(doc, errors, warnings):
@@ -383,6 +414,7 @@ def main() -> int:
 
     styles_root = etree.fromstring(parts["word/styles.xml"])
     check_styles(styles_root, errors, warnings)
+    check_numbering(parts, errors, warnings)
 
     doc = etree.fromstring(parts["word/document.xml"])
     check_direct_formatting(doc, errors)

@@ -123,7 +123,7 @@ def parse_chapter(path: Path) -> Chapter:
             heading = classify_heading(level, m.group(2), i + 1)
             blocks.append(heading)
             if level == 1:
-                in_bibliography = heading.text.upper().startswith("СПИСОК ИСПОЛЬЗОВАННОЙ")
+                in_bibliography = heading.text.upper().startswith("СПИСОК ")
             i += 1
             continue
         if stripped.startswith("```"):
