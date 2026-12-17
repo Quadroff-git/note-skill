@@ -24,7 +24,7 @@ The document is built from `assets/template.docx`. Every content element referen
 | Table body cell | `TableText` | paragraph | TNR 14, left, single |
 | Table header cell | `TableHeader` | paragraph | TNR 14 bold, centered, keep-next |
 | Table grid | `BNTUTable` | table | full borders, gray first row |
-| Header | `Header` | paragraph | TNR 12, right tab |
+| Header | `Header` | paragraph | TNR 12, center tab 4677 + right tab 9354 |
 | TOC heading | `TOCHeading` | paragraph | TNR 14 bold, centered |
 | TOC level 1/2/3 | `TOC1/2/3` | paragraph | 14 pt, dot leader, indents 0/280/560 |
 | Cover organization | `TitleOrg` | paragraph | 12 pt, centered |

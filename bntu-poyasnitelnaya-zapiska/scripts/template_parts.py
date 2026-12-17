@@ -222,7 +222,7 @@ def styles_xml() -> bytes:
   <w:style w:type="paragraph" w:styleId="Header">
     <w:name w:val="header"/><w:basedOn w:val="Normal"/><w:qFormat/>
     <w:pPr>
-      <w:tabs><w:tab w:val="right" w:pos="9354"/></w:tabs>
+      <w:tabs><w:tab w:val="center" w:pos="4677"/><w:tab w:val="right" w:pos="9354"/></w:tabs>
       <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
       <w:ind w:left="0" w:firstLine="0"/>
       <w:jc w:val="left"/>
@@ -517,7 +517,10 @@ def settings_xml() -> bytes:
 
 
 def header_xml(name: str = "") -> bytes:
-    parts = []
+    # Center tab, name, right tab, PAGE: the name is centered in the text area
+    # and the page number stays at the right margin.  With no name the first
+    # tab is empty and the second one still carries PAGE to the right tab.
+    parts = ['<w:r><w:tab/></w:r>']
     if name:
         parts.append(f'<w:r><w:t xml:space="preserve">{escape(name)}</w:t></w:r>')
     parts.append('<w:r><w:tab/></w:r>')

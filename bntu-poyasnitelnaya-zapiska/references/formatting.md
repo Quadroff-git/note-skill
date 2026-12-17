@@ -116,9 +116,10 @@ Code listings use the same figure counter and the same `Caption` style (the chos
 
 ## Header
 
-- Style `Header`, Times New Roman 12 pt (sz 24).
-- Left: `student_full, гр. group` (or `student` if no full name).
+- Style `Header`, Times New Roman 12 pt (sz 24), left-aligned with two tab stops: center 4677 twips, right 9354 twips.
+- Centered: `student_full, гр. group` (or `student` if no full name).
 - Right: `PAGE` field.
+- Header content: tab, name, tab, `PAGE`; with no name, tab, tab, `PAGE`.
 - Present only in the body section; absent from cover, note sheet, and TOC.
 - If no name is supplied, only the page number is shown.
 
@@ -198,7 +199,7 @@ Style `Bibliography`, numbering definition 3.
 | Title pages | two pages, guideline/РПВС defaults | Q&A |
 | Assignment sheet | excluded | Q&A |
 | TOC | `СОДЕРЖАНИЕ`, real Word field, cached correct numbers | Q&A |
-| Header | name left + page right, 12 pt | Q&A |
+| Header | name centered in the text area + page right, 12 pt | user request |
 | Typography | `«…»`, em dash, ru-RU, decimal comma, superscript units | Q&A |
 | Hyphenation | on | Q&A |
 | Listings | `Рисунок N.M`, shared figure counter | Q&A |
