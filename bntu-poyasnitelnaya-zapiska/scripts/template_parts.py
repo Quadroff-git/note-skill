@@ -470,7 +470,7 @@ def numbering_xml() -> bytes:
   <w:abstractNum w:abstractNumId="1">
     <w:multiLevelType w:val="singleLevel"/>
     <w:lvl w:ilvl="0">
-      <w:start w:val="1"/><w:numFmt w:val="bullet"/><w:suff w:val="space"/><w:lvlText w:val="-"/>
+      <w:start w:val="1"/><w:numFmt w:val="bullet"/><w:suff w:val="space"/><w:lvlText w:val="–"/>
       <w:lvlJc w:val="left"/>
       <w:pPr><w:ind w:left="0" w:firstLine="680"/></w:pPr>
       <w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr>

@@ -188,6 +188,10 @@ def check_numbering(parts, errors, warnings):
             warnings.append(f"numbering numId {num_id}: level 0 ind is not left=0/firstLine=680")
         if suff is None or suff.get(qn("w:val")) != "space":
             warnings.append(f"numbering numId {num_id}: level 0 suffix is not space")
+        if num_id == "1":
+            marker = lvl.find(qn("w:lvlText"))
+            if marker is None or marker.get(qn("w:val")) != "–":
+                warnings.append("numbering numId 1: bullet marker is not the en dash –")
 
 
 def check_document(doc, errors, warnings):

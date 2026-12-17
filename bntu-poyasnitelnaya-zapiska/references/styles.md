@@ -48,7 +48,7 @@ The document is built from `assets/template.docx`. Every content element referen
 | Hyperlink | `Hyperlink` | character | blue underline |
 | Draft marker | `DraftNote` | character | yellow highlight, dark red |
 
-Numbering definitions live in `word/numbering.xml`: 1 = bullet `-`, 2 = ordered `1)`, 3 = bibliography `1.`.
+Numbering definitions live in `word/numbering.xml`: 1 = bullet `–` (en dash), 2 = ordered `1)`, 3 = bibliography `1.`.
 
 ## Free lines
 

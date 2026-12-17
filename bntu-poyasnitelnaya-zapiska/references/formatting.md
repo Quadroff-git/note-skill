@@ -104,7 +104,7 @@ Code listings use the same figure counter and the same `Caption` style (the chos
 
 ## Lists
 
-- Bullet: numbering definition 1, marker `-`, first line and marker at 680 twips = 1.2 cm (the same first-line indent as a body paragraph), wrapped lines return to 0, marker followed by a space.
+- Bullet: numbering definition 1, marker `–` (en dash, Times New Roman), first line and marker at 680 twips = 1.2 cm (the same first-line indent as a body paragraph), wrapped lines return to 0, marker followed by a space.
 - Ordered: definition 2, `1)`, same indents and space suffix.
 - The indent lives in the template's numbering level (which overrides paragraph-style indentation in Word) and is mirrored in the `ListParagraph` style; the builder writes no direct `w:ind`.
 - Bibliography: definition 3, `1.`, no hanging, first-line 737 twips = 1.3 cm.
@@ -214,7 +214,7 @@ Style `Bibliography`, numbering definition 3.
 | Appendices | lettered А/Б, no frames | Q&A |
 | Bibliography | 1.3 cm indent, `1.` numbering, no `[x]` | Q&A |
 | Tables | 14 pt, full grid, bold gray header | Q&A |
-| Lists | marker and first line at 1.2 cm, wrapped lines at 0, space suffix | new example + user request |
+| Lists | en dash `–` marker, first line at 1.2 cm, wrapped lines at 0, space suffix | new example + user request |
 | Formulas | unsupported | Q&A |
 | Example | neutral chaptered demo | Q&A |
 
