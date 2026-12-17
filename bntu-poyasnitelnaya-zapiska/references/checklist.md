@@ -25,7 +25,8 @@ Run this before handing the DOCX to the user. It is intentionally short; the det
 - [ ] Numbered H1 text is uppercase; H2/H3 are sentence case with a hierarchical number.
 - [ ] H2 `1.1`, `1.2`, …; H3 `1.1.1`, ….
 - [ ] Structural headings (`ВВЕДЕНИЕ`, `ЗАКЛЮЧЕНИЕ`, `СПИСОК…`, `ПРИЛОЖЕНИЕ…`) are centered and unnumbered.
-- [ ] One free line before every H2/H3 (and between H1 and H2); none before a page-breaking H1 and none between a heading and its first paragraph.
+- [ ] One free line before every H2/H3 (and between H1 and H2); none before a page-breaking H1 and none between an ordinary heading and its first paragraph.
+- [ ] One free line after the `ВВЕДЕНИЕ`, `ЗАКЛЮЧЕНИЕ` and bibliography headings.
 - [ ] Every H1 starts a new page.
 - [ ] No heading at the bottom of a page without following text.
 

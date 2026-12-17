@@ -57,7 +57,7 @@ The методичка's “one free line” is a real empty paragraph, never pa
 - `BlankLine` separates a block from the next heading/figure/table/listing and follows a figure/table/listing group. It has no `keepNext`, so it cannot be dragged to the top of a new page.
 - `BlankLineKeep` is the same paragraph with `keepNext`. It is used only inside a group, where the blank must stay with the element below: image→caption, table caption→table, `Файл …`→code, code→listing caption.
 
-Both are based on `Normal` with first-line 0, left alignment, 0 before/after, and line 276. The builder inserts them; authors do not type empty paragraphs. Numbered H1 text is uppercased by the parser before it reaches the document or the TOC.
+Both are based on `Normal` with first-line 0, left alignment, 0 before/after, and line 276. The builder inserts them; authors do not type empty paragraphs. One `BlankLine` also follows the structural headings `ВВЕДЕНИЕ`, `ЗАКЛЮЧЕНИЕ` and the bibliography headings (`СПИСОК ИСПОЛЬЗОВАННОЙ ЛИТЕРАТУРЫ`, `СПИСОК ЛИТЕРАТУРЫ`, `СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ`). Numbered H1 text is uppercased by the parser before it reaches the document or the TOC.
 
 ## What is allowed to be direct
 
