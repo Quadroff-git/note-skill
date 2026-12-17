@@ -103,7 +103,7 @@ If `_meta.yaml` is absent, the builder uses an empty metadata dict. A full build
 
 ### Paragraphs
 
-Separate paragraphs with a blank line. Consecutive plain lines are joined into one paragraph with spaces. Source blank lines are separators only: the builder generates the методичка's free lines as empty paragraphs around figures, tables, and listings and before H2/H3 headings, so do not try to control spacing by adding empty lines.
+Separate paragraphs with a blank line. Consecutive plain lines are joined into one paragraph with spaces. Source blank lines are separators only: the builder generates the методичка's free lines as empty paragraphs around figures, tables, and listings, before H2/H3 headings, and after every heading level, so do not try to control spacing by adding empty lines.
 
 Inline:
 

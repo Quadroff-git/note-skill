@@ -9,7 +9,6 @@ from pathlib import Path
 
 from lxml import etree
 
-from model import BLANK_AFTER_HEADINGS
 from ooxml import NS, qn, read_package
 from render import RenderError, pdf_page_count
 
@@ -301,11 +300,9 @@ def check_free_lines(doc, errors):
             level = HEADING_LEVELS.get(sid, 1)
             if level > 1 and i > 0 and prev_kind(i) != "blank":
                 errors.append(f"missing free line before heading {name(i)}")
-            if (level == 1 and sid == "Heading1Structural"
-                    and text.strip().upper() in BLANK_AFTER_HEADINGS):
-                if (next_kind(i) is not None and next_kind(i) != "blank"
-                        and not next_page_break_heading(i)):
-                    errors.append(f"missing free line after heading {name(i)}")
+            if (next_kind(i) is not None and next_kind(i) != "blank"
+                    and not next_page_break_heading(i)):
+                errors.append(f"missing free line after heading {name(i)}")
         elif kind == "figure":
             if i > 0 and prev_kind(i) != "blank":
                 errors.append(f"missing free line before figure {i}")

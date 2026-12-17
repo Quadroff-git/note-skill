@@ -23,21 +23,6 @@ class Heading:
         return self.text
 
 
-# Structural H1 sections that get one free line after the heading.
-BLANK_AFTER_HEADINGS = {
-    "ВВЕДЕНИЕ",
-    "ЗАКЛЮЧЕНИЕ",
-    "СПИСОК ИСПОЛЬЗОВАННОЙ ЛИТЕРАТУРЫ",
-    "СПИСОК ЛИТЕРАТУРЫ",
-    "СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ",
-}
-
-
-def heading_needs_blank_after(h: Heading) -> bool:
-    return (h.level == 1 and h.kind == "structural"
-            and h.text.strip().upper() in BLANK_AFTER_HEADINGS)
-
-
 @dataclass
 class Para:
     text: str

@@ -14,7 +14,7 @@ from PIL import Image
 import template_parts as tp
 from model import (
     BibliographyList, BuildError, BulletList, Chapter, Code, Figure, Heading,
-    Meta, OrderedList, Para, Table, heading_needs_blank_after,
+    Meta, OrderedList, Para, Table,
 )
 from numbering import Resolver, resolve, slugify
 from ooxml import NS, E, W, qn, read_package, sub, text_run, write_package
@@ -494,7 +494,7 @@ def build_docx(meta: Meta, chapters: list[Chapter], project_dir: Path,
             if style:
                 body.append(make_p(style, []))
             body.extend(emit_block(block, ctx))
-            if isinstance(block, Heading) and heading_needs_blank_after(block):
+            if isinstance(block, Heading):
                 nxt = blocks[i + 1] if i + 1 < len(blocks) else None
                 if (nxt is not None and not is_page_break_heading(nxt)
                         and separator_style(block, nxt) is None):

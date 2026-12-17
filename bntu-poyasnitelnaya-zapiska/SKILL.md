@@ -106,7 +106,7 @@ Missing fields produce one consolidated error. `--preview` and `--allow-placehol
 
 - `# 1 Обзор состояния вопроса` — numbered H1 (rendered `1 ОБЗОР СОСТОЯНИЯ ВОПРОСА`); `# ВВЕДЕНИЕ` — structural H1; `# ПРИЛОЖЕНИЕ А` — appendix.
 - `## 1.1 ...`, `### 1.1.1 ...`.
-- Blank lines in the source only separate blocks. The builder inserts the методичка's one free line around figures, tables, and listings, before H2/H3 headings, and after the ВВЕДЕНИЕ, ЗАКЛЮЧЕНИЕ and bibliography headings; authors do not add empty paragraphs.
+- Blank lines in the source only separate blocks. The builder inserts the методичка's one free line around figures, tables, and listings, before H2/H3 headings, and after every heading level (H1–H3); authors do not add empty paragraphs.
 - `![Caption](images/fig.png){#fig:arch width=85%}` — figure; the builder adds `Рисунок 3.1 — Caption`.
 - `{{fig:arch}}`, `{{tbl:params}}`, `{{lst:scan}}`, `{{sec:design}}` — cross-references resolved to numbers. Unresolved references are errors in final builds.
 - Fenced code with `caption="..." #lst:scan` — listing; it shares the figure counter and is captioned `Рисунок N.M — ...`.
@@ -175,7 +175,7 @@ python scripts/validate.py build/note.docx --pdf build/note/note.pdf
 - all named styles exist and the expected style values (mismatches are warnings so intentional style edits are allowed);
 - heading/caption/TOC presence and numbering patterns;
 - numbered H1 text is uppercase;
-- the free-line contract: one empty `BlankLine`/`BlankLineKeep` before every H2/H3, around every figure, table, and listing, and after ВВЕДЕНИЕ / ЗАКЛЮЧЕНИЕ / bibliography headings, with none before a page-breaking H1;
+- the free-line contract: one empty `BlankLine`/`BlankLineKeep` before every H2/H3, around every figure, table, and listing, and after every heading level (H1–H3), with none before a page-breaking H1;
 - unresolved placeholders and `TODO` markers;
 - page margins and header `PAGE` field;
 - TOC page numbers against the rendered PDF.
@@ -190,7 +190,7 @@ Before delivery, run `references/checklist.md` and check:
 - every figure has an image and a caption;
 - every table has a caption above it and a header row;
 - every listing has a caption below it;
-- one free line before each heading, around each figure/table/listing, and after ВВЕДЕНИЕ / ЗАКЛЮЧЕНИЕ / bibliography headings; none before a page-breaking H1;
+- one free line before each heading, around each figure/table/listing, and after every heading level (H1–H3); none before a page-breaking H1;
 - numbered H1 headings are uppercase;
 - code lines fit the text width (warn over 100 chars);
 - TOC page numbers match the PDF;

@@ -52,11 +52,10 @@ starts or ends with one, and consecutive groups get exactly one blank, not two.
 Content styles carry no space before/after; paragraph spacing is not used as a
 substitute.
 
-The structural H1 sections `ВВЕДЕНИЕ`, `ЗАКЛЮЧЕНИЕ` and the bibliography headings
-(`СПИСОК ИСПОЛЬЗОВАННОЙ ЛИТЕРАТУРЫ`, `СПИСОК ЛИТЕРАТУРЫ`,
-`СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ`) also get one `BlankLine` between the heading
-and the first block below it. The blank is shared with the normal before-block
-rule, so a following H2, figure, table, or listing still gets exactly one line.
+Every heading (H1, H2, H3) also gets one `BlankLine` between the heading and the
+next block. The blank is shared with the normal before-block rule, so a following
+H2/H3, figure, table, or listing still gets exactly one line. A heading followed
+by a page-breaking H1, or at the end of the body, gets no trailing blank.
 
 ## Headings
 
