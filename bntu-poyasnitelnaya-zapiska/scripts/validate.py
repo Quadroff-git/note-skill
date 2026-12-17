@@ -312,16 +312,23 @@ def check_sections(doc, errors, warnings):
     if not sects:
         errors.append("no sectPr")
         return
+    expected = {
+        "top": ("1134", "20 mm"),
+        "bottom": ("1134", "20 mm"),
+        "left": ("1701", "30 mm"),
+        "right": ("851", "15 mm"),
+        "header": ("720", "720 twips"),
+        "footer": ("720", "720 twips"),
+    }
     for s in sects:
         mar = s.find(qn("w:pgMar"))
         if mar is None:
             errors.append("sectPr without pgMar")
             continue
-        if mar.get(qn("w:left")) != "1985" or mar.get(qn("w:right")) != "851":
-            warnings.append("unexpected horizontal margins (expected 35/15 mm)")
-        top = mar.get(qn("w:top"))
-        if top not in ("1418", "2022"):
-            warnings.append(f"unexpected top margin {top}")
+        for attr, (value, label) in expected.items():
+            actual = mar.get(qn("w:" + attr))
+            if actual != value:
+                warnings.append(f"unexpected {attr} {actual} (expected {value} = {label})")
 
 
 def check_toc(doc, pdf: Path, errors, warnings):

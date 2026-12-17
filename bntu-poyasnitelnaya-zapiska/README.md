@@ -68,4 +68,4 @@ It is not in the current session's skill catalog until installed.
 - No `[x]` citations (deliberate v1 choice).
 - No assignment sheet, no ГОСТ title blocks.
 - No landscape pages, merged table cells, nested lists, or DOCX round-trip edits.
-- The default formatting follows the two examples, not the методичка's 30/10/20 margins and 1.25 spacing. See `references/formatting.md` for the deviations and how to change them.
+- Margins follow the new example (30/15/20 mm; right is 15 mm, not the методичка's 10 mm). Body line spacing is 1.15, not 1.25. See `references/formatting.md` for the deviations and how to change them.

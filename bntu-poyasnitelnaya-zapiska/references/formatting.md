@@ -7,12 +7,11 @@ This is the exact formatting contract for the skill. The builder implements it t
 | Item | Value |
 |---|---|
 | Paper | A4, 11906 × 16838 twips |
-| Left margin | 1985 twips = 35 mm |
+| Left margin | 1701 twips = 30 mm |
 | Right margin | 851 twips = 15 mm |
-| Top/bottom, body | 1418 twips = 25 mm |
-| Top, cover/note/TOC section | 2022 twips = 35.6 mm |
-| Header distance | 709 twips in body; 0 in front-matter section |
-| Footer | 0; no footer |
+| Top/bottom | 1134 twips = 20 mm (both sections) |
+| Header distance | 720 twips (both sections) |
+| Footer distance | 720 twips; no footer content |
 | Language | ru-RU |
 | Hyphenation | automatic, on |
 | Fonts | Times New Roman for text; Courier New for code |
@@ -191,7 +190,7 @@ Style `Bibliography`, numbering definition 3.
 |---|---|---|
 | Formatting baseline | examples' actual formatting | Q&A |
 | Body | TNR 14, 1.15, indent 1.2 cm, justified | examples |
-| Margins | 35/15/25 mm | examples |
+| Margins | 30/15/20 mm, header/footer 720 twips | new example |
 | Heading sizes | 14 pt for H1/H2/H3 | examples |
 | Heading case/numbering | uppercase H1 `1 ОБЗОР`; H2/H3 sentence case `1.1 Описание` | методичка + examples |
 | Free lines | empty `BlankLine`/`BlankLineKeep` paragraphs, one per gap | user request + методичка |
@@ -214,7 +213,7 @@ Style `Bibliography`, numbering definition 3.
 
 These are intentional for v1 and must be surfaced if the user asks for strict compliance:
 
-- Margins are 35/15/25 mm instead of 30/10/20 mm.
+- Right margin is 15 mm instead of the методичка's 10 mm (matches the new example); the other margins match (30/20/20 mm).
 - Body line spacing is 1.15 instead of 1.25.
 - First-line indent is 1.2 cm instead of the методичка's ambiguous “1.5”.
 - H2 is 14 pt instead of 13 pt.

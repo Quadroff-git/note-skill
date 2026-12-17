@@ -196,7 +196,7 @@ def styles_xml() -> bytes:
   <w:style w:type="paragraph" w:styleId="TOC1">
     <w:name w:val="toc 1"/><w:basedOn w:val="Normal"/><w:qFormat/>
     <w:pPr>
-      <w:tabs><w:tab w:val="right" w:pos="9070" w:leader="dot"/></w:tabs>
+      <w:tabs><w:tab w:val="right" w:pos="9354" w:leader="dot"/></w:tabs>
       <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
       <w:ind w:left="0" w:firstLine="0"/>
       <w:jc w:val="left"/>
@@ -206,7 +206,7 @@ def styles_xml() -> bytes:
   <w:style w:type="paragraph" w:styleId="TOC2">
     <w:name w:val="toc 2"/><w:basedOn w:val="TOC1"/><w:qFormat/>
     <w:pPr>
-      <w:tabs><w:tab w:val="right" w:pos="9070" w:leader="dot"/></w:tabs>
+      <w:tabs><w:tab w:val="right" w:pos="9354" w:leader="dot"/></w:tabs>
       <w:ind w:left="280" w:firstLine="0"/>
     </w:pPr>
   </w:style>
@@ -214,7 +214,7 @@ def styles_xml() -> bytes:
   <w:style w:type="paragraph" w:styleId="TOC3">
     <w:name w:val="toc 3"/><w:basedOn w:val="TOC1"/><w:qFormat/>
     <w:pPr>
-      <w:tabs><w:tab w:val="right" w:pos="9070" w:leader="dot"/></w:tabs>
+      <w:tabs><w:tab w:val="right" w:pos="9354" w:leader="dot"/></w:tabs>
       <w:ind w:left="560" w:firstLine="0"/>
     </w:pPr>
   </w:style>
@@ -222,7 +222,7 @@ def styles_xml() -> bytes:
   <w:style w:type="paragraph" w:styleId="Header">
     <w:name w:val="header"/><w:basedOn w:val="Normal"/><w:qFormat/>
     <w:pPr>
-      <w:tabs><w:tab w:val="right" w:pos="9070"/></w:tabs>
+      <w:tabs><w:tab w:val="right" w:pos="9354"/></w:tabs>
       <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
       <w:ind w:left="0" w:firstLine="0"/>
       <w:jc w:val="left"/>

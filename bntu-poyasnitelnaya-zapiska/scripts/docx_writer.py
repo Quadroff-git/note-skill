@@ -268,7 +268,7 @@ def make_sectpr(header_rid: str, top: int, header: int, bottom: int):
     sub(s, "pgSz", **{"w:w": "11906", "w:h": "16838"})
     sub(s, "pgMar", **{
         "w:top": str(top), "w:right": "851", "w:bottom": str(bottom),
-        "w:left": "1985", "w:header": str(header), "w:footer": "0", "w:gutter": "0",
+        "w:left": "1701", "w:header": str(header), "w:footer": "720", "w:gutter": "0",
     })
     sub(s, "pgNumType", **{"w:fmt": "decimal"})
     sub(s, "docGrid", **{"w:type": "default", "w:linePitch": "100", "w:charSpace": "0"})
@@ -477,10 +477,10 @@ def build_docx(meta: Meta, chapters: list[Chapter], project_dir: Path,
         section1 += toc_paras(meta, headings, pages)
     if front_only:
         body.extend(section1)
-        body.append(make_sectpr("rId4", top=2022, header=0, bottom=1417))
+        body.append(make_sectpr("rId4", top=1134, header=720, bottom=1134))
     else:
         if section1:
-            sect1 = make_sectpr("rId4", top=2022, header=0, bottom=1417)
+            sect1 = make_sectpr("rId4", top=1134, header=720, bottom=1134)
             last = section1[-1]
             ppr = last.find(qn("w:pPr"))
             if ppr is None:
@@ -495,7 +495,7 @@ def build_docx(meta: Meta, chapters: list[Chapter], project_dir: Path,
                     body.append(make_p(style, []))
                 body.extend(emit_block(block, ctx))
                 prev = block
-        body.append(make_sectpr("rId5", top=1418, header=709, bottom=1418))
+        body.append(make_sectpr("rId5", top=1134, header=720, bottom=1134))
 
     root = etree.Element(qn("w:document"), nsmap={
         "w": NS["w"], "r": NS["r"], "wp": NS["wp"], "a": NS["a"], "pic": NS["pic"],

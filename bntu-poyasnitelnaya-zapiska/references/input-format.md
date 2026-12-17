@@ -58,8 +58,7 @@ listings: figure                    # only 'figure' in v1
 code_font_size: 10                  # informational; the CodeBlock style owns the value
 hyphenation: true
 layout:
-  margins: [35, 15, 25]             # mm; informational in v1
-  front_top_margin: 35.6
+  margins: [30, 15, 20]             # mm; informational in v1
 ```
 
 Required for a full build: `topic`, `discipline`, `student`, `group`, `supervisor`, `year`. Missing fields produce one error listing all of them. `--preview` and `--allow-placeholders` fill them with visible placeholders and print the list.

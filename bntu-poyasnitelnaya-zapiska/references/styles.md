@@ -136,7 +136,7 @@ To change the header fill or borders, edit the `BNTUTable` style in `word/styles
 - `BlankLine` / `BlankLineKeep`: 0 before/after, no first-line indent; `BlankLineKeep` has `keepNext`.
 - `CodeBlock`: Courier New 10 pt.
 - `Header`: TNR 12 pt.
-- Margins: 35/15/25 mm; front-matter top 35.6 mm.
+- Margins: 30/15/20 mm; header/footer distance 720 twips in both sections.
 - Body free-line contract: one empty `BlankLine`/`BlankLineKeep` at each required gap, no blank before a page-breaking H1.
 
 Warnings are informational so style changes are allowed. `--strict` turns them into failures.

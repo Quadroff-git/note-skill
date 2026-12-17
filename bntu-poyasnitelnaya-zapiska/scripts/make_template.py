@@ -22,7 +22,7 @@ def build_document() -> bytes:
       <w:headerReference w:type="default" r:id="rId5"/>
       <w:type w:val="nextPage"/>
       <w:pgSz w:w="11906" w:h="16838"/>
-      <w:pgMar w:top="1418" w:right="851" w:bottom="1418" w:left="1985" w:header="709" w:footer="0" w:gutter="0"/>
+      <w:pgMar w:top="1134" w:right="851" w:bottom="1134" w:left="1701" w:header="720" w:footer="720" w:gutter="0"/>
       <w:pgNumType w:fmt="decimal"/>
       <w:docGrid w:type="default" w:linePitch="100" w:charSpace="0"/>
     </w:sectPr>
