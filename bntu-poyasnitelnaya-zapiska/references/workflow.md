@@ -110,10 +110,22 @@ The full build:
 - checks numbering and unresolved refs;
 - validates direct formatting and content.
 
+`validate.py --pdf` also checks the layout of the rendered pages: every image figure caption must be on the same page as its image, and every body page is measured for fill. A page below ~75% is reported as `page N is X% full (minimum 75%)`; these warnings are blockers for delivery.
+
+For each fill warning, edit the Markdown and rebuild/render/validate again:
+
+- move a figure or listing to a nearby place where it fits (e.g. before the paragraph that references it, or after the next paragraph);
+- change a figure's `width=NN%` or crop the source image so figure + caption fit the page;
+- add or trim substantive text in the section so its last page is fuller;
+- rebalance content between adjacent sections;
+- move a code listing longer than one page to an appendix.
+
+Never add filler, empty paragraphs, or manual page breaks. Repeat until there are no fill warnings and no figure/caption page errors.
+
 Inspect the whole PDF, not only the chapters. Look for:
 
 - a table split across pages or a caption separated from its table;
-- a figure at the bottom of a page with the caption on the next;
+- an underfilled page (validate reports it; also check section ends and pages before a figure);
 - a heading at the bottom with no following text;
 - a code line that overflows the right margin;
 - a TOC page number mismatch;
@@ -165,6 +177,8 @@ If the user wants to keep hand edits in the final document, agree on a different
 | validator reports direct formatting | someone edited the DOCX by hand | rebuild from Markdown; change the style instead |
 | table splits badly | too many rows for the page | shorten the table, split it, or accept the repeated header |
 | code overflows | line > ~100 chars | wrap the code in the source or reduce the font via `CodeBlock` style |
+| `page N is X% full (minimum 75%)` | section end, or a figure/listing moved to the next page | move/resize the figure or listing, add/trim real text in that section, or move a >1-page listing to an appendix; rebuild, re-render, re-validate |
+| `figure caption on page X but its image is on page Y` | figure styles were edited or direct formatting broke the keep chain | restore the template styles; rebuild |
 
 ## Collaboration etiquette
 

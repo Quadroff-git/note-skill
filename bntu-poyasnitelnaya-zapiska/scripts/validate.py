@@ -10,7 +10,7 @@ from pathlib import Path
 from lxml import etree
 
 from ooxml import NS, qn, read_package
-from render import RenderError, pdf_page_count
+from render import RenderError, pdf_page_count, pdf_text_pages
 
 W = NS["w"]
 REL = "http://schemas.openxmlformats.org/package/2006/relationships"
@@ -410,12 +410,219 @@ def check_toc(doc, pdf: Path, errors, warnings):
             errors.append(f"TOC page for {title!r} is {cached}, PDF says {actual}")
 
 
+
+def _norm_pdf_text(text: str) -> str:
+    return re.sub(r"\s+", "", text).replace("\u00ad", "")
+
+
+def first_body_heading(doc) -> str:
+    for p in doc.iter(qn("w:p")):
+        st = p.find(qn("w:pPr") + "/" + qn("w:pStyle"))
+        sid = st.get(qn("w:val")) if st is not None else ""
+        if sid in HEADING_LEVELS:
+            text = "".join(t.text or "" for t in p.iter(qn("w:t"))).strip()
+            if text:
+                return text
+    return ""
+
+
+def toc_body_start(doc):
+    pages = []
+    for p in doc.iter(qn("w:p")):
+        st = p.find(qn("w:pPr") + "/" + qn("w:pStyle"))
+        sid = st.get(qn("w:val")) if st is not None else ""
+        if sid not in ("TOC1", "TOC2", "TOC3"):
+            continue
+        text = "".join(t.text or "" for t in p.iter(qn("w:t")))
+        m = re.match(r"^(.*?)(\d+)$", text)
+        if m:
+            page = int(m.group(2))
+            if page > 0:
+                pages.append(page)
+    return min(pages) if pages else None
+
+
+def body_margins_pt(doc):
+    sects = list(doc.iter(qn("w:sectPr")))
+    if not sects:
+        return None
+    mar = sects[-1].find(qn("w:pgMar"))
+    if mar is None:
+        return None
+    vals = []
+    for name in ("left", "right", "top", "bottom"):
+        raw = mar.get(qn("w:" + name))
+        if raw is None:
+            return None
+        vals.append(float(raw) / 20.0)
+    return tuple(vals)
+
+
+def measure_page_fills(pdf: Path, start: int, margins_pt, dpi: int = 72):
+    import subprocess
+    import tempfile
+    from PIL import Image
+
+    with tempfile.TemporaryDirectory(prefix="bntu-fill-") as tmp:
+        prefix = Path(tmp) / "pg"
+        result = subprocess.run(
+            ["pdftoppm", "-png", "-gray", "-r", str(dpi), "-f", str(start),
+             str(pdf), str(prefix)],
+            capture_output=True, text=True,
+        )
+        if result.returncode != 0:
+            raise RuntimeError(result.stderr.strip() or "pdftoppm failed")
+        scale = dpi / 72.0
+        fills = {}
+        for img_path in sorted(Path(tmp).glob("pg-*.png")):
+            try:
+                page = int(img_path.stem.rsplit("-", 1)[1])
+            except (IndexError, ValueError):
+                continue
+            im = Image.open(img_path).convert("L")
+            w, h = im.size
+            left = round(margins_pt[0] * scale)
+            right = round(w - margins_pt[1] * scale)
+            top = round(margins_pt[2] * scale)
+            bottom = round(h - margins_pt[3] * scale)
+            if right <= left or bottom <= top:
+                continue
+            crop = im.crop((left, top, right, bottom))
+            mask = crop.point(lambda v: 255 if v < 200 else 0)
+            bbox = mask.getbbox()
+            fills[page] = (bbox[3] / float(crop.size[1])) if bbox else 0.0
+        return fills
+
+
+def figure_caption_texts(doc):
+    body = doc.find(qn("w:body"))
+    caps = []
+    pending = False
+    if body is None:
+        return caps
+    for el in body:
+        if el.tag != qn("w:p"):
+            continue
+        st = el.find(qn("w:pPr") + "/" + qn("w:pStyle"))
+        sid = st.get(qn("w:val")) if st is not None else ""
+        text = "".join(t.text or "" for t in el.iter(qn("w:t"))).strip()
+        if sid == "Figure":
+            pending = True
+        elif pending and sid == "Caption" and text:
+            caps.append(text)
+            pending = False
+    return caps
+
+
+def pdf_image_pages(pdf: Path):
+    import subprocess
+    result = subprocess.run(["pdfimages", "-list", str(pdf)],
+                            capture_output=True, text=True)
+    if result.returncode != 0:
+        return None
+    pages = []
+    for line in result.stdout.splitlines():
+        parts = line.split()
+        if len(parts) >= 3 and parts[0].isdigit() and parts[2] == "image":
+            pages.append(int(parts[0]))
+    return pages
+
+
+def find_caption_pages(pdf: Path, captions):
+    pages = pdf_text_pages(pdf)
+    from toc import find_toc_end
+    toc_end = find_toc_end(pages)
+    norm = [_norm_pdf_text(p) for p in pages]
+    found = {}
+    for cap in captions:
+        needle = _norm_pdf_text(cap)
+        if not needle:
+            continue
+        page = None
+        for idx in range(toc_end + 1, len(norm)):
+            if needle in norm[idx]:
+                page = idx + 1
+                break
+        if page is None:
+            prefix = needle[:40]
+            for idx in range(toc_end + 1, len(norm)):
+                if prefix and prefix in norm[idx]:
+                    page = idx + 1
+                    break
+        found[cap] = page
+    return found
+
+
+def check_layout(doc, pdf: Path, errors, warnings, min_fill: float = 0.75):
+    """Check figure/caption pages and body-page fill on the rendered PDF."""
+    try:
+        pdf_page_count(pdf)
+    except RenderError as exc:
+        warnings.append(str(exc))
+        return
+
+    start = toc_body_start(doc)
+    if start is None:
+        first = first_body_heading(doc)
+        if first:
+            from toc import heading_pages
+            try:
+                found = heading_pages(pdf, [first])
+            except RenderError:
+                found = {}
+            start = found.get(first)
+    if start is None:
+        start = 1
+
+    if min_fill and min_fill > 0:
+        margins = body_margins_pt(doc)
+        if margins:
+            try:
+                fills = measure_page_fills(pdf, start, margins)
+            except Exception as exc:
+                warnings.append(f"page fill check failed: {exc}")
+                fills = {}
+            for page in sorted(fills):
+                if fills[page] < min_fill:
+                    warnings.append(
+                        f"page {page} is {fills[page] * 100:.0f}% full "
+                        f"(minimum {min_fill * 100:.0f}%)"
+                    )
+
+    caps = figure_caption_texts(doc)
+    if caps:
+        image_pages = pdf_image_pages(pdf)
+        if image_pages is None:
+            warnings.append("figure/caption page check skipped: pdfimages not available")
+        elif len(image_pages) != len(caps):
+            warnings.append(
+                f"figure/caption page check skipped: {len(image_pages)} images "
+                f"vs {len(caps)} figure captions"
+            )
+        else:
+            try:
+                caption_pages = find_caption_pages(pdf, caps)
+            except RenderError as exc:
+                caption_pages = {}
+                warnings.append(str(exc))
+            for cap, image_page in zip(caps, image_pages):
+                caption_page = caption_pages.get(cap)
+                if caption_page is None:
+                    warnings.append(f"caption not found in PDF: {cap[:60]!r}")
+                elif caption_page != image_page:
+                    errors.append(
+                        f"figure caption on page {caption_page} but its image is on "
+                        f"page {image_page}: {cap[:60]!r}"
+                    )
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate a BNTU note DOCX.")
     parser.add_argument("docx", type=Path)
     parser.add_argument("--pdf", type=Path)
     parser.add_argument("--styles-only", action="store_true")
     parser.add_argument("--strict", action="store_true")
+    parser.add_argument("--min-fill", type=float, default=0.75,
+                        help="minimum body-page fill ratio (0 disables the fill check)")
     args = parser.parse_args()
 
     parts, _ = read_package(args.docx)
@@ -435,6 +642,7 @@ def main() -> int:
         check_free_lines(doc, errors)
     if args.pdf and not args.styles_only:
         check_toc(doc, args.pdf, errors, warnings)
+        check_layout(doc, args.pdf, errors, warnings, args.min_fill)
 
     for w in warnings:
         print(f"warning: {w}")

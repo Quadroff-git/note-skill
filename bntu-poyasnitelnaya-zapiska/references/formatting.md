@@ -57,6 +57,14 @@ next block. The blank is shared with the normal before-block rule, so a followin
 H2/H3, figure, table, or listing still gets exactly one line. A heading followed
 by a page-breaking H1, or at the end of the body, gets no trailing blank.
 
+
+## Page fill
+
+- Every body page (not the cover, note sheet, or TOC) should be at least ~75% full of the text area (top margin to bottom margin of the rendered PDF). Fill is measured from the lowest ink row; the header/page number sits above the top margin and is ignored.
+- `validate.py --pdf` reports each underfilled body page as a warning (`page N is X% full (minimum 75%)`), and checks that each image figure caption is on the same page as its image (image pages from `pdfimages -list`, caption pages from the PDF text). The fill threshold is `--min-fill` (default 0.75; 0 disables).
+- Fix underfilled pages by editing the Markdown content, never the DOCX: move a figure/listing to a place where it fits, change its `width=NN%` or crop the image, add or trim substantive text, rebalance adjacent sections, move a listing longer than a page to an appendix. Do not add manual page breaks, empty paragraphs, or filler text.
+- Repeat build → render → validate until no fill warnings and no figure/caption page errors remain.
+
 ## Headings
 
 All headings: Times New Roman 14 pt bold, keep-with-next. H1 has page-break-before.

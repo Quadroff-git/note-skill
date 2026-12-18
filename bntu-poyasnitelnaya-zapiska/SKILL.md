@@ -102,6 +102,14 @@ year: 2026
 
 Missing fields produce one consolidated error. `--preview` and `--allow-placeholders` use visible `[ФИО]`-style placeholders and print what remains.
 
+
+## Layout rules
+
+- A figure (image or captioned code listing) and its caption stay on the same page; a figure that fits on one empty page is never split. The builder enforces this through keep-next/keep-lines styles (`Figure`, `CodeBlockKeep`, `BlankLineKeep`, `CodeBlock`); do not fake it with manual page breaks or empty paragraphs.
+- Every body page (cover, note sheet, and TOC excluded) must be at least ~75% full. `validate.py --pdf` measures the rendered pages and warns `page N is X% full (minimum 75%)`.
+- Fix every fill warning by tweaking the Markdown, not the DOCX: move a figure/listing to where it fits, change `width=NN%` or crop the image, add/trim substantive text in that section, rebalance adjacent sections, move a listing longer than a page to an appendix. No filler, no invented facts, no manual page breaks.
+- Repeat build → render → validate until there are no fill warnings and no figure/caption page errors.
+
 ## Markdown essentials
 
 - `# 1 Обзор состояния вопроса` — numbered H1 (rendered `1 ОБЗОР СОСТОЯНИЯ ВОПРОСА`); `# ВВЕДЕНИЕ` — structural H1; `# ПРИЛОЖЕНИЕ А` — appendix.
@@ -178,6 +186,7 @@ python scripts/validate.py build/note.docx --pdf build/note/note.pdf
 - the free-line contract: one empty `BlankLine`/`BlankLineKeep` before every H2/H3, around every figure, table, and listing, and after every heading level (H1–H3), with none before a page-breaking H1;
 - unresolved placeholders and `TODO` markers;
 - page margins and header `PAGE` field;
+- with `--pdf`: figure/caption same-page check (image pages from `pdfimages`) and body-page fill (warning below `--min-fill`, default 75%);
 - TOC page numbers against the rendered PDF.
 
 Use `--strict` when you want style-value mismatches to fail too. `render.py` finds LibreOffice in this order: `$LIBREOFFICE_PATH`, `libreoffice`, `/opt/libreoffice26.8/program/soffice`, `soffice`.
@@ -190,6 +199,8 @@ Before delivery, run `references/checklist.md` and check:
 - every figure has an image and a caption;
 - every table has a caption above it and a header row;
 - every listing has a caption below it;
+- every figure/listing and its caption are on the same page; no short figure is split;
+- no body page is under ~75% full (`validate.py --pdf` reports no fill warnings);
 - one free line before each heading, around each figure/table/listing, and after every heading level (H1–H3); none before a page-breaking H1;
 - numbered H1 headings are uppercase;
 - code lines fit the text width (warn over 100 chars);
