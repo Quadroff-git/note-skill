@@ -133,7 +133,7 @@ All formatting lives in `assets/template.docx`:
 | Body | `BodyText` |
 | H1 / structural H1 / H2 / H3 | `Heading1` / `Heading1Structural` / `Heading2` / `Heading3` |
 | Figure / caption / table caption | `Figure` / `Caption` / `TableCaption` |
-| Code / file label | `CodeBlock` / `CodeLabel` |
+| Code / captioned code / file label | `CodeBlock` / `CodeBlockKeep` / `CodeLabel` |
 | Free line / glued free line | `BlankLine` / `BlankLineKeep` |
 | Bullets / ordered / bibliography | `ListParagraph` + numbering 1/2/3 |
 | Table | `BNTUTable` + `TableText` / `TableHeader` |

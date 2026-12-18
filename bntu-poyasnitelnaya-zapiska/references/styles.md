@@ -12,10 +12,11 @@ The document is built from `assets/template.docx`. Every content element referen
 | Structural H1 | `Heading1Structural` | paragraph | Heading1 + centered |
 | H2 | `Heading2` | paragraph | TNR 14 bold, first-line 680 (1.2 cm) |
 | H3 | `Heading3` | paragraph | TNR 14 bold, first-line 680 (1.2 cm) |
-| Figure paragraph | `Figure` | paragraph | centered, keep-next |
-| Figure/listing caption | `Caption` | paragraph | TNR 14, centered, no indent |
+| Figure paragraph | `Figure` | paragraph | centered, keep-next, keep-lines |
+| Figure/listing caption | `Caption` | paragraph | TNR 14, centered, no indent, keep-lines |
 | Table caption | `TableCaption` | paragraph | TNR 14, left, no indent, keep-next |
-| Code block | `CodeBlock` | paragraph | Courier New 10, left, single |
+| Code block | `CodeBlock` | paragraph | Courier New 10, left, single, keep-lines |
+| Captioned code block | `CodeBlockKeep` | paragraph | CodeBlock + keep-next |
 | Code file label | `CodeLabel` | paragraph | TNR 14, left, keep-next |
 | Free line | `BlankLine` | paragraph | empty, based on Normal, line 276 |
 | Glued free line | `BlankLineKeep` | paragraph | `BlankLine` + keep-next |
@@ -135,7 +136,7 @@ To change the header fill or borders, edit the `BNTUTable` style in `word/styles
 - `TableCaption`, `Figure`, `CodeLabel`: 0 before/after.
 - `BlankLine` / `BlankLineKeep`: 0 before/after, no first-line indent; `BlankLineKeep` has `keepNext`.
 - `ListParagraph`: first-line 680, left 0; list definitions 1/2: level 0 `left=0`, `firstLine=680`, `suff=space`.
-- `CodeBlock`: Courier New 10 pt.
+- `CodeBlock`: Courier New 10 pt, keep-lines; `CodeBlockKeep`: keep-next. `Figure`: keep-next + keep-lines; `Caption`: keep-lines; `BlankLineKeep`: keep-next.
 - `Header`: TNR 12 pt.
 - Margins: 30/15/20 mm; header/footer distance 720 twips in both sections.
 - Body free-line contract: one empty `BlankLine`/`BlankLineKeep` at each required gap, no blank before a page-breaking H1.

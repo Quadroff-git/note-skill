@@ -77,16 +77,17 @@ start a new page.
 
 ## Figures and captions
 
-- Figure paragraph: style `Figure`, centered, no indent, keep-with-next, zero before/after.
+- Figure paragraph: style `Figure`, centered, no indent, keep-with-next + keep-lines, zero before/after.
 - Images are inline and centered; scaled to at most 16 cm wide and 20 cm high, aspect ratio preserved.
-- Caption: style `Caption`, Times New Roman 14 pt, centered, no indent, zero before/after.
+- Caption: style `Caption`, Times New Roman 14 pt, centered, no indent, keep-lines, zero before/after.
 - Free lines: `BlankLine` before the image, `BlankLineKeep` between the image and its caption, `BlankLine` after the caption.
 - Format: `Рисунок N.M — Caption` (em dash, space on both sides, no period).
 - Numbering: within the current H1. Appendix figures use `Рисунок А.1`.
 - Captions go below the image.
+- Keep rules: `Figure` (keep-next + keep-lines) → `BlankLineKeep` (keep-next) → `Caption` (keep-lines) is a keep chain, so the image and its caption always share a page. The image is capped at 20 cm high, so figure + caption fit on an empty page and are not split.
 - Every figure must be referenced in the text before it appears: `… приведена на рисунке {{fig:label}}.`
 
-Code listings use the same figure counter and the same `Caption` style (the chosen v1 convention). A listing is captioned `Рисунок N.M — …` and the caption goes below the code block. A listing gets the same free lines as a figure: `BlankLine` before the first code line, `BlankLineKeep` between the code and its caption, `BlankLine` after the caption.
+Code listings use the same figure counter and the same `Caption` style (the chosen v1 convention). A listing is captioned `Рисунок N.M — …` and the caption goes below the code block. A listing gets the same free lines as a figure: `BlankLine` before the code, `BlankLineKeep` between the code and its caption, `BlankLine` after the caption. The listing is one `CodeBlockKeep` paragraph (keep-lines + keep-next), so a listing that fits on an empty page moves whole with its caption; a longer listing splits and the caption follows its end.
 
 ## Tables
 
@@ -113,9 +114,10 @@ Code listings use the same figure counter and the same `Caption` style (the chos
 
 ## Code
 
-- Style `CodeBlock`: Courier New 10 pt, left, no indent, single spacing, zero before/after; every code line uses it.
-- Appendix file code uses `CodeLabel` (14 pt, “Файл …”) followed by a `BlankLineKeep` and then the `CodeBlock` lines.
-- Tabs are expanded to four spaces; spaces are preserved; lines are separate paragraphs.
+- Style `CodeBlock`: Courier New 10 pt, left, no indent, single spacing, keep-lines, zero before/after. A captioned body listing uses `CodeBlockKeep` (based on `CodeBlock`, plus keep-next) so the listing stays with its caption; appendix file code and uncaptioned code use `CodeBlock`.
+- A listing is one paragraph; code lines are separated by line breaks (`<w:br/>`), not separate paragraphs. A listing that fits on one page is never split across pages.
+- Appendix file code uses `CodeLabel` (14 pt, “Файл …”, keep-next) followed by a `BlankLineKeep` and then the `CodeBlock` paragraph.
+- Tabs are expanded to four spaces; spaces are preserved; empty lines become empty line breaks.
 - No syntax highlighting, line numbers, shading, or frames.
 - Lines longer than 100 characters produce a warning; the builder does not shrink or wrap them silently.
 - Body listing caption below the block; appendix code has no figure caption, only the `Файл …` label.
@@ -214,6 +216,7 @@ Style `Bibliography`, numbering definition 3.
 | Bibliography | 1.3 cm indent, `1.` numbering, no `[x]` | Q&A |
 | Tables | 14 pt, full grid, bold gray header | Q&A |
 | Lists | en dash `–` marker, first line at 1.2 cm, wrapped lines at 0, space suffix | new example + user request |
+| Figures/listings | caption on the same page; kept together when they fit on one page | user request |
 | Formulas | unsupported | Q&A |
 | Example | neutral chaptered demo | Q&A |
 

@@ -275,6 +275,20 @@ def make_sectpr(header_rid: str, top: int, header: int, bottom: int):
     return s
 
 
+def code_paragraph(text: str, style: str = "CodeBlock"):
+    """A code listing as one paragraph; line breaks keep it together."""
+    lines = [ln.expandtabs(4) for ln in text.split("\n")]
+    runs = []
+    for idx, ln in enumerate(lines):
+        if idx:
+            br = W("r")
+            br.append(W("br"))
+            runs.append(br)
+        if ln:
+            runs.append(text_run(ln))
+    return make_p(style, runs)
+
+
 def emit_heading(h: Heading):
     style = "Heading1Structural" if h.kind in ("structural", "appendix") else f"Heading{h.level}"
     return make_p(style, [text_run(h.text)])
@@ -385,13 +399,14 @@ def emit_block(block, ctx: Context):
             make_p("Caption", ctx.inline_runs(f"Рисунок {block.number} — {block.caption}")),
         ]
     if isinstance(block, Code):
-        lines = [ln.expandtabs(4) for ln in block.text.split("\n")]
         out = []
         if block.file_label:
             out.append(make_p("CodeLabel", [text_run(f"Файл {block.file_label}")]))
             out.append(blank_line(keep=True))
-        for ln in lines:
-            out.append(make_p("CodeBlock", [text_run(ln)] if ln else []))
+        # One paragraph with line breaks: keepLines keeps a listing that fits
+        # on one page together, while a longer one still splits naturally.
+        style = "CodeBlockKeep" if block.caption else "CodeBlock"
+        out.append(code_paragraph(block.text, style))
         if block.caption:
             if block.caption.lower().startswith("рисунок"):
                 raise BuildError(f"listing caption at line {block.line} must not contain the word 'Рисунок'")

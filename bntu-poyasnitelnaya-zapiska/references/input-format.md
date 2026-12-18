@@ -140,7 +140,7 @@ public async Task ProcessAsync(...)
 
 - Caption is required for a body listing; it is emitted below the code as `Рисунок N.M — Caption` (shared figure counter).
 - `#lst:label` is optional; auto slug from the caption.
-- Every code line uses `CodeBlock`.
+- A listing is emitted as one paragraph with line breaks: captioned body listings use `CodeBlockKeep` (kept with the caption, and kept together when they fit on one page), appendix and uncaptioned code use `CodeBlock`.
 - Tabs are expanded to 4 spaces.
 - Code without a caption and without `::: file` is emitted unnumbered with a warning.
 

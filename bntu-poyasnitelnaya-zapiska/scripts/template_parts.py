@@ -98,7 +98,7 @@ def styles_xml() -> bytes:
   <w:style w:type="paragraph" w:styleId="Figure">
     <w:name w:val="Figure"/><w:basedOn w:val="Normal"/><w:qFormat/>
     <w:pPr>
-      <w:keepNext/>
+      <w:keepNext/><w:keepLines/>
       <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
       <w:ind w:left="0" w:firstLine="0"/>
       <w:jc w:val="center"/>
@@ -142,7 +142,7 @@ def styles_xml() -> bytes:
   <w:style w:type="paragraph" w:styleId="CodeBlock">
     <w:name w:val="Code Block"/><w:basedOn w:val="Normal"/><w:qFormat/>
     <w:pPr>
-      <w:widowControl w:val="0"/>
+      <w:keepLines/><w:widowControl w:val="0"/>
       <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
       <w:ind w:left="0" w:firstLine="0"/>
       <w:jc w:val="left"/>
@@ -152,6 +152,11 @@ def styles_xml() -> bytes:
       <w:sz w:val="20"/><w:szCs w:val="20"/>
       <w:lang w:val="ru-RU"/>
     </w:rPr>
+  </w:style>
+
+  <w:style w:type="paragraph" w:styleId="CodeBlockKeep">
+    <w:name w:val="Code Block Keep"/><w:basedOn w:val="CodeBlock"/><w:qFormat/>
+    <w:pPr><w:keepNext/></w:pPr>
   </w:style>
 
   <w:style w:type="paragraph" w:styleId="CodeLabel">

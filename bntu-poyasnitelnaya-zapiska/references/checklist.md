@@ -33,6 +33,7 @@ Run this before handing the DOCX to the user. It is intentionally short; the det
 ## Figures and listings
 
 - [ ] Every figure has an image file and a caption below it.
+- [ ] The figure/listing and its caption are on the same page; a figure/listing that fits on one page is not split.
 - [ ] One free line between text and image, image and caption, caption and following text.
 - [ ] Every listing has a caption below it and uses `Рисунок N.M — …`; listing free lines follow the figure rule.
 - [ ] Caption numbers are sequential within the section, including listings.

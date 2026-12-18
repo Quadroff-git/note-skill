@@ -124,9 +124,10 @@ def check_styles(styles_root, errors, warnings):
             warnings.append(f"style {sid}: {kind}/{name}/{attr}={actual!r}, expected {value!r}")
 
     for sid in ("Normal", "BodyText", "Heading1", "Heading1Structural", "Heading2",
-                "Heading3", "Caption", "TableCaption", "BlankLine", "BlankLineKeep",
-                "CodeBlock", "CodeLabel", "ListParagraph", "Bibliography", "TOC1",
-                "TOC2", "TOC3", "Header", "BNTUTable"):
+                "Heading3", "Figure", "Caption", "TableCaption", "BlankLine",
+                "BlankLineKeep", "CodeBlock", "CodeBlockKeep", "CodeLabel",
+                "ListParagraph", "Bibliography", "TOC1", "TOC2", "TOC3", "Header",
+                "BNTUTable"):
         if sid not in styles:
             errors.append(f"missing style {sid}")
 
@@ -156,8 +157,16 @@ def check_styles(styles_root, errors, warnings):
         req(sid, "pPr", "spacing", "before", "0")
         req(sid, "pPr", "spacing", "after", "0")
     req("BlankLine", "pPr", "ind", "firstLine", "0")
-    if "BlankLineKeep" in styles and effective("BlankLineKeep", styles, "pPr").get("keepNext") is None:
-        warnings.append("style BlankLineKeep: missing pPr/keepNext")
+    # Keep rules: figures/listings stay with their captions and are not split
+    # when they fit on one page.
+    for sid, kind, name in (
+        ("Figure", "pPr", "keepNext"), ("Figure", "pPr", "keepLines"),
+        ("Caption", "pPr", "keepLines"), ("TableCaption", "pPr", "keepNext"),
+        ("BlankLineKeep", "pPr", "keepNext"),
+        ("CodeBlock", "pPr", "keepLines"), ("CodeBlockKeep", "pPr", "keepNext"),
+    ):
+        if sid in styles and name not in effective(sid, styles, kind):
+            warnings.append(f"style {sid}: missing {kind}/{name}")
 
 
 def check_numbering(parts, errors, warnings):
